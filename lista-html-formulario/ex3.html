@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Escola Virtual - Pré-Matrícula</title>
+    <style>
+        body {
+            text-align: center;
+        }
+
+        h1 {
+            margin-bottom: 0;
+        }
+
+        h2 {
+            margin-top: 5px;
+            margin-bottom: 20px;
+        }
+
+        table {
+            border: 10px ridge #e1e1e1;
+            border-collapse: collapse;
+            margin: auto;
+            width: 700px;
+        }
+
+        td {
+            padding: 5px;
+        }
+
+        .formL {
+            text-align: left;
+        }
+
+        .formR {
+            text-align: right;
+        }
+
+        .botoes {
+            margin-top: 10px;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Escola Virtual</h1>
+    <h2>Formulário de Pré-Matrícula</h2>
+
+    <form>
+        <table>
+            <tr>
+                <td class="formL">Dados Pessoais:</td>
+            </tr>
+
+            <tr>
+                <td class="formR">Nome do Aluno:</td>
+                <td class="formL"><input type="text" name="nomeAluno" style="width: 300px;"></td>
+            </tr>
+
+            <tr>
+                <td class="formR">Nascimento (dd/mm/aaaa):</td>
+                <td class="formL">
+                    <input type="text" style="width: 50px;"> /
+                    <input type="text" style="width: 50px;"> /
+                    <input type="text" style="width: 80px;">
+                </td>
+            </tr>
+
+            <tr>
+                <td class="formR">Nome da Mãe:</td>
+                <td class="formL"><input type="text" name="nomeMae" style="width: 300px;"></td>
+            </tr>
+
+            <tr>
+                <td class="formR">Nome do Pai:</td>
+                <td class="formL"><input type="text" name="nomePai" style="width: 300px;"></td>
+            </tr>
+
+            <tr>
+                <td class="formR">Telefone:</td>
+                <td class="formL">
+                    DDD (<input type="text" style="width: 40px;">)
+                    Tel:<input type="text" style="width: 100px;">
+                    Ramal:<input type="text" style="width: 50px;">
+                </td>
+            </tr>
+
+            <tr>
+                <td class="formR">E-Mail:</td>
+                <td class="formL"><input type="email" name="email" style="width: 300px;"></td>
+            </tr>
+        </table>
+
+        <br>
+
+        <table>
+            <tr>
+                <td style="text-align: left;">Informações de Matrícula:</td>
+            </tr>
+
+            <tr class="formL">
+                <th>Série</th>
+                <th>Turno</th>
+                <th>Atividades Extracurriculares</th>
+            </tr>
+
+            <tr class="formL">
+                <td>
+                    <select name="serie">
+                        <option value="pre-escolar">pré-escolar</option>
+                        <option value="fundamental1">Fundamental I</option>
+                        <option value="fundamental2">Fundamental II</option>
+                        <option value="medio">Ensino Médio</option>
+                    </select>
+                </td>
+
+                <td>
+                    <input type="radio" name="turno" value="manha"> Manhã
+                    <br>
+                    <input type="radio" name="turno" value="tarde"> Tarde
+                </td>
+
+                <td>
+                    <input type="checkbox" name="extra" value="informatica"> Informática<br>
+                    <input type="checkbox" name="extra" value="musica"> Música<br>
+                    <input type="checkbox" name="extra" value="ballet"> Balet<br>
+                    <input type="checkbox" name="extra" value="pintura"> Pintura<br>
+                    <input type="checkbox" name="extra" value="judo"> Judô<br>
+                    <input type="checkbox" name="extra" value="futebol"> Futebol
+                </td>
+            </tr>
+        </table>
+        <div class="botoes">
+            <input type="submit" value="Envia Formulário">
+            <input type="reset" value="Limpa Campos">
+        </div>
+    </form>
+</body>
+
+</html>

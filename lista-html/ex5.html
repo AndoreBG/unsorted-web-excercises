@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<!-- 4º Semestre de Jogos Digitais - Noturno, Primeira turma de 2024 -->
+<!-- André Bolandim Gorzoni, RA 0040962413010 -->
+<!-- Miguel Arcanjo Pellizzari Baldo, RA 0040962413035 -->
+<!-- Leonardo Trevisan, RA 0040962413049 -->
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="description" content="Devo localizar um site de meu interesse e fazer as seguintes implementações: Um titulo principal, pelo menos dois subtitulos, trechos de texto (com pelo menos 3 linhas, um trecho para cada subtitulo) e inserir os trechos como blocos de citação, fornecendo o endereço de onde foram extraidos.">
+    <meta name="author" content="André Bolandim Gorzoni, Miguel Arcanjo Pellizzari Baldo, Leonardo Trevisan">
+    <meta name="keywords" content="texto, web, desenvolvimento, citações, site, interesse">
+    <title>Meu 5&#186 exercício da lista HTML5</title>
+    <style>
+        * {
+            padding: 0;
+            margin: 0 auto;
+            font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+        }
+
+        body {
+            height: 100%;
+            width: 700px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background-color: #3a5a4a;
+            color: #ffffff;
+        }
+
+        .title {
+            margin: 20px;
+        }
+
+        .subtitle {
+            margin: 0px 0px 10px 0px;
+        }
+        
+        .corpo {
+            background-color: #5a433a;
+            border: 1px dashed #ffffff;
+            border-radius: 5px;
+            padding: 10px;
+            margin: 0px 0px 20px 0px;
+        }
+    </style>
+</head>
+<body>
+    <div class="title">
+        <h1>Bem-vindo(a) à Wiki Oficial do Terraria</h1>
+    </div>
+    <div class="corpo">
+        <h2 class="subtitle">O Jogo</h2>
+        <blockquote cite="https://terraria.wiki.gg/pt/wiki/Terraria_Wiki">
+            Terraria é uma terra de aventuras! Uma terra de mistérios! Uma terra que é toda sua para modelar, defender, e se divertir. Suas opções em Terraria não têm limite. Você é um jogador com o dedo no gatilho? Um construtor mestre? Um colecionador? Um explorador? Aqui tem algo para todos.
+            <br>
+            <br>Comece construindo um abrigo básico, então escave por minérios e outros recursos. Descubra e crie mais de 500 armas de variedades de magia, ataque à distância, ataque físico e invocação, bem como armaduras, e use-as para combater centenas de inimigos diferentes. Em breve, você estará lutando cara-a-cara com qualquer um entre uma dúzia de chefes enormes. Vá pescar, monte em uma montaria, encontre Ilhas Flutuantes, construa casas para NPCs úteis e muito, muito mais.
+        </blockquote>
+    </div>
+    <div class="corpo">
+        <h2 class="subtitle">Itens</h2>
+        <blockquote cite="https://terraria.wiki.gg/pt/wiki/Itens">
+            Os itens em Terraria são o coração da aventura! Espalhados por cada canto do mundo — em cofres escondidos, inimigos poderosos ou criados com suas próprias mãos — os itens moldam seu caminho, sua força e seu estilo de jogo.
+            <br>
+            <br>Com milhares de opções, Terraria oferece um verdadeiro tesouro de possibilidades: espadas flamejantes, cajados mágicos, arcos encantados, bombas explosivas, ferramentas lendárias, armaduras resistentes, acessórios com efeitos únicos e equipamentos que desafiam a gravidade! Cada item tem uma função, uma vantagem, uma história para contar.
+        </blockquote>
+    </div>
+    <div class="corpo">
+        <h2 class="subtitle">Biomas</h2>
+        <blockquote cite="https://terraria.wiki.gg/pt/wiki/Biomas">
+            Os biomas em Terraria são mundos dentro de um mundo — repletos de vida, mistérios e perigos únicos. Cada bioma oferece uma nova atmosfera, novos desafios e novas recompensas. São ambientes vivos que mudam conforme você avança, trazendo variedade e emoção a cada passo da jornada.
+            <br>
+            <br>Das florestas verdes e acolhedoras aos desertos áridos e traiçoeiros, dos pântanos escuros às profundezas escaldantes do Inferno, cada bioma tem sua própria identidade. Mergulhe nas cavernas brilhantes do Subterrâneo, enfrente a corrupção que consome tudo, sobreviva à neblina sombria do Crimson, ou escale os picos congelados das Terras Nevadas. Explore as misteriosas Ilhas Flutuantes, aventure-se no Submundo, ou enfrente horrores nas selvas densas e vibrantes.
+        </blockquote>
+    </div>
+    <div class="corpo">
+        <h2 class="subtitle">Mecânicas</h2>
+        <blockquote cite="https://terraria.wiki.gg/pt/wiki/Mec%C3%A2nicas_do_jogo">
+            As mecânicas de Terraria são o que tornam cada momento único, cada decisão estratégica, e cada desafio uma oportunidade para evoluir. Por trás da ação frenética e da exploração sem fim, existe um mundo profundamente interativo, repleto de sistemas que se entrelaçam e criam infinitas possibilidades.
+            <br>
+            <br>Quer construir? Terraria oferece um sistema de construção versátil, com centenas de blocos, paredes e móveis para criar desde casas simples até cidades inteiras. Prefere combate? Escolha entre estilos corpo a corpo, à distância, mágico ou de invocação, com mecânicas únicas de ataque, buffs, debuffs e evolução.
+        </blockquote>
+    </div>
+    <div class="corpo">
+        <h2 class="subtitle">NPCs</h2>
+        <blockquote cite="https://terraria.wiki.gg/pt/wiki/NPCs">
+            Os NPCs em Terraria são mais do que simples moradores — são aliados essenciais, cada um com sua personalidade, suas histórias e seus próprios segredos. Conforme você explora, constrói e avança no jogo, novos personagens vão chegando, transformando sua vila em uma verdadeira comunidade viva e cheia de possibilidades.
+            <br>
+            <br>Do comerciante que sempre tem algo útil à enfermeira que cura seus ferimentos após batalhas intensas, cada NPC tem uma função única. O Armeiro traz as melhores armas, o Mago oferece itens mágicos raros, o Guia te ajuda desde o início da jornada, e muitos outros — como o Estilista, o Zoólogo, o Mecânico e até o Pirata — trazem serviços, itens e até eventos exclusivos.
+        </blockquote>
+    </div>
+    <div class="corpo">
+        <h2 class="subtitle">Chefes</h2>
+        <blockquote cite="https://terraria.wiki.gg/wiki/Bosses">
+            Os chefes em Terraria são o ápice do desafio — criaturas colossais, assustadoras e inesquecíveis que testam sua coragem, sua preparação e suas habilidades ao máximo. Cada encontro é único, cada batalha é intensa, e cada vitória é uma conquista merecida que abre novos caminhos na sua jornada.
+            <br>
+            <br>Desde os primeiros desafios, como o temido Olho de Cthulhu ou o faminto Devorador de Mundos, até os confrontos finais contra deuses e máquinas como o Senhor da Lua, os chefes são marcos importantes na progressão do jogo. Eles não só trazem lutas memoráveis, mas também desbloqueiam novos biomas, itens poderosos e mudanças no mundo.
+        </blockquote>
+    </div>
+</body>
+</html>

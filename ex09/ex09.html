@@ -1,0 +1,160 @@
+<!--
+4º Semestre de Jogos Digitais - Noturno, Primeira turma de 2024
+André Bolandim Gorzoni, RA 0040962413010
+Miguel Arcanjo Pellizzari Baldo, RA 0040962413035
+Leonardo Trevisan, RA 0040962413049
+-->
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Exercício 9</title>
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #1d2732;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        h1, h2, p {
+            color: #b8ffbd;
+        }
+
+        h2 {
+            margin-top: 0;
+        }
+
+        #container-jogo {
+            display: flex;
+            justify-content: space-around;
+            align-items: flex-start;
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 20px;
+            background: #324457;
+        }
+
+        #frutas-origem, #caixas-destino {
+            width: 45%;
+            padding: 10px;
+            border: 2px solid #1d2732;
+            min-height: 200px;
+        }
+
+
+        #frutas-origem img {
+            width: 80px;
+            height: 80px;
+            margin: 10px;
+            cursor: grab;
+        }
+
+        .caixa {
+            width: 100px;
+            height: 100px;
+            border: 2px dashed #b8ffbd;
+            margin: 15px auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #1d2732;
+            border-radius: 5px;
+        }
+
+        .caixa span {
+            color: #b8ffbd;
+            font-weight: bold;
+        }
+
+        .caixa img {
+            width: 90px;
+            height: 90px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Organizar Frutas</h1>
+    <p>Arraste cada fruta para a sua caixa correspondente.</p>
+
+    <div id="container-jogo">
+        <div id="frutas-origem">
+            <h2>Frutas</h2>
+            <img id="uva" src="https://cdn.awsli.com.br/800x800/18/18885/produto/1972412/2699f58775.jpg" draggable="true" alt="Uva">
+            <img id="maca" src="https://www.unimedserragaucha.com.br/media/15714/beneficios-da-maca.jpeg" draggable="true" alt="Maçã">
+            <img id="abacaxi" src="https://tse3.mm.bing.net/th/id/OIP.pkbgoKg_oYh0dP_z7cnO5AHaHC?w=800&h=761&rs=1&pid=ImgDetMain&o=7&rm=3" draggable="true" alt="Abacaxi">
+            <img id="banana" src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Bananas_%28Alabama_Extension%29.jpg/1200px-Bananas_%28Alabama_Extension%29.jpg" draggable="true" alt="Banana">
+        </div>
+
+        <div id="caixas-destino">
+            <h2>Caixas</h2>
+            <div class="caixa" data-fruta="maca"><span>Maçã</span></div>
+            <div class="caixa" data-fruta="banana"><span>Banana</span></div>
+            <div class="caixa" data-fruta="uva"><span>Uva</span></div>
+            <div class="caixa" data-fruta="abacaxi"><span>Abacaxi</span></div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const frutas = document.querySelectorAll('#frutas-origem img');
+            const caixas = document.querySelectorAll('.caixa');
+
+            frutas.forEach(fruta => {
+                fruta.addEventListener('dragstart', iniciarArrasto);
+            });
+
+            caixas.forEach(caixa => {
+                caixa.addEventListener('dragover', arrastarSobre);
+                caixa.addEventListener('drop', soltar);
+            });
+
+            function iniciarArrasto(evento) {
+                evento.dataTransfer.setData('text/plain', evento.target.id);
+            }
+
+            function arrastarSobre(evento) {
+                evento.preventDefault(); 
+            }
+
+            function soltar(evento) {
+                evento.preventDefault();
+                
+                const idDaFruta = evento.dataTransfer.getData('text/plain');
+                const elementoFruta = document.getElementById(idDaFruta);
+                const zonaDeSoltar = evento.currentTarget;
+                
+                if (zonaDeSoltar.dataset.fruta !== idDaFruta) {
+                    zonaDeSoltar.style.borderColor = '#FF0000';
+                    
+                    setTimeout(() => {
+                        zonaDeSoltar.style.borderColor = '#b8ffbd';
+                    }, 1000);
+                } else if (zonaDeSoltar.dataset.fruta === idDaFruta && zonaDeSoltar.children.length < 2) {
+                    zonaDeSoltar.style.borderColor = '#b8ffbd';
+                    zonaDeSoltar.style.borderStyle = 'solid';
+                    zonaDeSoltar.innerHTML = '';
+                    zonaDeSoltar.appendChild(elementoFruta);
+                    elementoFruta.draggable = false;
+                    elementoFruta.style.cursor = 'default';
+                    
+                    verificarVitoria();
+                }
+            }
+
+            function verificarVitoria() {
+                const todasCorretas = Array.from(caixas).every(caixa => caixa.querySelector('img'));
+
+                if (todasCorretas) {
+                    setTimeout(() => {
+                        alert('Você organizou todas as frutas');
+                    }, 200);
+                }
+            }
+        });
+    </script>
+
+</body>
+</html>

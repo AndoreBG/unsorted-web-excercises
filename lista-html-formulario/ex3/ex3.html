@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Escola Virtual - Pré-Matrícula</title>
+  <style>
+    body {
+      font-family: serif; /* não altera a fonte */
+      text-align: center;
+    }
+
+    h1 {
+      margin-bottom: 0;
+    }
+
+    h2 {
+      margin-top: 5px;
+      margin-bottom: 20px;
+    }
+
+    form {
+      display: inline-block;
+      text-align: left;
+      border: 1px solid #000;
+      padding: 10px;
+      width: 500px;
+    }
+
+    fieldset {
+      border: 1px solid #000;
+      margin-bottom: 15px;
+      padding: 10px;
+    }
+
+    legend {
+      font-weight: bold;
+    }
+
+    .flex-row {
+      display: flex;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .flex-row label {
+      width: 120px;
+    }
+
+    .flex-row input {
+      flex: 1;
+    }
+
+    .small-input {
+      width: 40px;
+      margin-right: 5px;
+    }
+
+    .medium-input {
+      width: 120px;
+      margin-right: 5px;
+    }
+
+    .checkbox-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .buttons {
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    input[type="submit"], input[type="reset"] {
+      padding: 5px 15px;
+      margin: 5px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Escola Virtual</h1>
+  <h2>Formulário de Pré-Matrícula</h2>
+
+  <form>
+    <fieldset>
+      <legend>Dados Pessoais:</legend>
+
+      <div class="flex-row">
+        <label for="nomeAluno">Nome do Aluno:</label>
+        <input type="text" id="nomeAluno" name="nomeAluno">
+      </div>
+
+      <div class="flex-row">
+        <label>Nascimento (dd/mm/aaaa):</label>
+        <input type="text" class="small-input"> /
+        <input type="text" class="small-input"> /
+        <input type="text" class="medium-input">
+      </div>
+
+      <div class="flex-row">
+        <label for="nomeMae">Nome da Mãe:</label>
+        <input type="text" id="nomeMae" name="nomeMae">
+      </div>
+
+      <div class="flex-row">
+        <label for="nomePai">Nome do Pai:</label>
+        <input type="text" id="nomePai" name="nomePai">
+      </div>
+
+      <div class="flex-row">
+        <label>Telefone: DDD</label>
+        (<input type="text" class="small-input">)
+        Tel: <input type="text" class="medium-input">
+        Ramal: <input type="text" class="small-input">
+      </div>
+
+      <div class="flex-row">
+        <label for="email">E-Mail:</label>
+        <input type="email" id="email" name="email">
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Informações de Matrícula:</legend>
+
+      <div class="flex-row">
+        <label for="serie">Série:</label>
+        <select id="serie" name="serie">
+          <option value="pre-escolar">pré-escolar</option>
+          <option value="fundamental1">Fundamental I</option>
+          <option value="fundamental2">Fundamental II</option>
+          <option value="medio">Ensino Médio</option>
+        </select>
+      </div>
+
+      <div class="flex-row">
+        <label>Turno:</label>
+        <input type="radio" name="turno" value="manha"> Manhã
+        <input type="radio" name="turno" value="tarde"> Tarde
+      </div>
+
+      <div>
+        <label>Atividades Extracurriculares:</label>
+        <div class="checkbox-group">
+          <label><input type="checkbox" name="extra" value="informatica"> Informática</label>
+          <label><input type="checkbox" name="extra" value="musica"> Música</label>
+          <label><input type="checkbox" name="extra" value="ballet"> Balet</label>
+          <label><input type="checkbox" name="extra" value="pintura"> Pintura</label>
+          <label><input type="checkbox" name="extra" value="judo"> Judô</label>
+          <label><input type="checkbox" name="extra" value="futebol"> Futebol</label>
+        </div>
+      </div>
+    </fieldset>
+
+    <div class="buttons">
+      <input type="submit" value="Envia Formulário">
+      <input type="reset" value="Limpa Campos">
+    </div>
+  </form>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Exercicio 1</title>
+    <style>
+        table {
+            border: 2px ridge #aaaaaa;
+            border-spacing: 0; /* unico jeito que consegui pra deixar a borda parecida */
+            width: 450px;
+            text-align: center;
+        }
+
+        th, td {
+            border: 2px ridge #aaaaaa;
+            padding: 8px;
+        }
+
+        th {
+            background-color: #f5f5f5;
+        }
+
+        .especial {
+            padding: 0;
+        }
+    </style>
+</head>
+
+<body>
+    <table>
+        <tr>
+            <th colspan="4">Configuração dos Apartamentos</th>
+        </tr>
+        <tr>
+            <th style="width: 150px;">Todos</th>
+            <th style="width: 75px;">Standard</th>
+            <th colspan="2">Luxo</th>
+        </tr>
+        <tr style="text-align: left;">
+            <td rowspan="2">
+                Ar-condicionado <br>
+                Frigobar
+            </td>
+            <td>
+                17m² <br>
+                TV 14"
+            </td>
+            <td colspan="2">
+                21m² <br>
+                TV 21"
+            </td>
+        </tr>
+        <tr>
+            <td colspan="3" style="padding: 0px; border-style: hidden;"></td> <!-- gambiarra pra conseguir deixar 4 colunas parecerem 3 kkkkkkkkkkkkkkkkk-->
+        </tr>
+        <tr>
+            <td rowspan="2"><b>Diária por Temporada</b></td>
+            <td>Alta</td>
+            <td>R$ 200,00</td>
+            <td>R$ 250,00</td>
+        </tr>
+        <tr>
+            <td>Baixa</td>
+            <td>R$ 120,00</td>
+            <td>R$ 180,00</td>
+        </tr>
+    </table>
+</body>
+</html>

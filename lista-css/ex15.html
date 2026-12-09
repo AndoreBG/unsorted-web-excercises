@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<!-- 4º Semestre de Jogos Digitais - Noturno, Primeira turma de 2024 -->
+<!-- André Bolandim Gorzoni, RA 0040962413010 -->
+<!-- Miguel Arcanjo Pellizzari Baldo, RA 0040962413035 -->
+<!-- Leonardo Trevisan, RA 0040962413049 -->
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ex15</title>
+    <style>
+        div{
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .butao {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            background-color: #007BFF;
+            color: white;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.1s;
+        }
+
+        .butao:hover {
+            background-color: #0056b3;
+        }
+
+        .butao:active {
+            background-color: #003d80;
+            transform: scale(5.95);
+        }
+
+        .butao:focus {
+             outline: 2px solid #ffcc00;
+        }
+    </style>
+</head>
+<body>
+    <div>
+        <button class="butao">Clique Aqui</button>
+    </div>
+</body>
+</html>

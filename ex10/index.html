@@ -1,0 +1,136 @@
+<!--
+4º Semestre de Jogos Digitais - Noturno, Primeira turma de 2024
+André Bolandim Gorzoni, RA 0040962413010
+Miguel Arcanjo Pellizzari Baldo, RA 0040962413035
+Leonardo Trevisan, RA 0040962413049
+-->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Exercício 10 - Feriados do Brasil</title>
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        h1 {
+            color: #333333;
+        }
+        
+        input {
+            padding: 8px;
+            font-size: 16px;
+        }
+        
+        button {
+            padding: 8px 15px;
+            font-size: 16px;
+            background-color: #4CAF50;
+            color: #ffffff;
+            border: none;
+            cursor: pointer;
+        }
+        
+        table {
+            margin-top: 20px;
+            border-collapse: collapse;
+            width: 100%;
+            background-color: #fbfbfb;
+        }
+        
+        th {
+            background-color: #a2a2a2;
+            border: 1px solid #000000;
+            padding: 12px;
+            text-align: left;
+        }
+        
+        td {
+            padding: 10px;
+            border: 1px solid #000000;
+            border-collapse: collapse;
+        }
+        
+        .dia-util {
+            background-color: #ffcccc;
+            color: #cc0000;
+        }
+    </style>
+</head>
+<body>
+    <h1>Consulta de Feriados Nacionais</h1>
+    
+    <div>
+        <input type="text" id="ano" placeholder="Digite o ano (ex: 2024)">
+        <button onclick="buscarFeriados()">Buscar Feriados</button>
+    </div>
+    
+    <table id="tabela" style="display: none;">
+        <thead>
+            <tr>
+                <th>Data</th>
+                <th>Dia da Semana</th>
+                <th>Feriado</th>
+            </tr>
+        </thead>
+        <tbody id="corpo-tabela">
+        </tbody>
+    </table>
+    
+    <script>
+        function buscarFeriados() {
+            const ano = document.getElementById('ano').value;
+            
+            if (!ano) {
+                alert('Por favor, digite um ano');
+                return;
+            }
+            
+            fetch(`https://brasilapi.com.br/api/feriados/v1/${ano}`)
+                .then(response => response.json())
+                .then(dados => {
+                    mostrarFeriados(dados);
+                })
+                .catch(erro => {
+                    alert('Erro ao buscar feriados');
+                });
+        }
+        
+        function mostrarFeriados(feriados) {
+            const tabela = document.getElementById('tabela');
+            const corpo = document.getElementById('corpo-tabela');
+            
+            corpo.innerHTML = '';
+            
+            const diasSemana = ['Domingo', 'Segunda-feira', 'Terça-feira', 'Quarta-feira', 'Quinta-feira', 'Sexta-feira', 'Sábado'];
+            
+            feriados.forEach(feriado => {
+                const data = new Date(feriado.date + 'T03:00:00');
+                const diaSemana = diasSemana[data.getDay()];
+                
+                const linha = document.createElement('tr');
+                
+                if (diaSemana === 'Segunda-feira' || diaSemana === 'Terça-feira' || 
+                    diaSemana === 'Quinta-feira' || diaSemana === 'Sexta-feira') {
+                    linha.className = 'dia-util';
+                }
+                
+                const dataFormatada = data.getDate().toString().padStart(2, '0') + '/' + 
+                                     (data.getMonth() + 1).toString().padStart(2, '0') + '/' + 
+                                     data.getFullYear();
+                
+                linha.innerHTML = `
+                    <td>${dataFormatada}</td>
+                    <td>${diaSemana}</td>
+                    <td>${feriado.name}</td>
+                `;
+                
+                corpo.appendChild(linha);
+            });
+            
+            tabela.style.display = 'table';
+        }
+    </script>
+</body>
+</html>

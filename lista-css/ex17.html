@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<!-- 4º Semestre de Jogos Digitais - Noturno, Primeira turma de 2024 -->
+<!-- André Bolandim Gorzoni, RA 0040962413010 -->
+<!-- Miguel Arcanjo Pellizzari Baldo, RA 0040962413035 -->
+<!-- Leonardo Trevisan, RA 0040962413049 -->
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ex17</title>
+  <style>
+    :root {
+      --bg-color: #ffffff;
+      --text-color: #000000;
+      --btn-bg: #e0e0e0;
+      --btn-text: #000000;
+    }
+
+
+    #tema:checked ~ .caixa {
+      --bg-color: #121212;
+      --text-color: #ffffff;
+      --btn-bg: #333333;
+      --btn-text: #ffffff;
+      --bg-image: url(https://files.catbox.moe/r78b6d.webp)
+    }
+
+    body {
+      margin: 0;
+      font-family: Comic Sans MS;
+    }
+
+    .caixa {
+      background-image: var(--bg-image) ; 
+      background-size: cover;
+      background-position: center; 
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.3s, color 0.3s;
+    }
+
+    .fonte {
+      margin-top: 20px;
+      padding: 10px 20px;
+      border-radius: 8px;
+      background-color: var(--btn-bg);
+      color: var(--btn-text);
+      cursor: pointer;
+      transition: background-color 0.3s, color 0.3s;
+      user-select: none;
+    }
+    .teste{
+        color: #ffffff;
+    }
+
+    #tema {
+      display: none;
+    }
+  </style>
+</head>
+
+<body>
+
+  <input type="checkbox" id="tema">
+  
+  <div class="caixa">
+    <h1 class="teste">oi</h1>
+    <h1>Alternar Tema Claro/Escuro</h1>
+    <label for="tema" class="fonte"> Mudar Tema</label>
+  </div>
+</body>
+</html>

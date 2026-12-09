@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<!-- 4º Semestre de Jogos Digitais - Noturno, Primeira turma de 2024 -->
+<!-- André Bolandim Gorzoni, RA 0040962413010 -->
+<!-- Miguel Arcanjo Pellizzari Baldo, RA 0040962413035 -->
+<!-- Leonardo Trevisan, RA 0040962413049 -->
+<html lang="pt_br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ex13</title>
+    <style>
+        body{
+             overflow: hidden;
+            display: flex;
+            justify-content: center;
+           
+        }
+        div{
+            width: 300px;
+            height: 250px;
+            background-image: url(https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRvX1wRNdUijMJ-ywKePIan-8HL6nxVQvJ8_g&s);
+            background-size: cover;
+            background-position: center;
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            
+            animation: mover 6s infinite alternate ease-in-out;
+        }
+
+        @keyframes mover{
+             from{
+                left:0;
+            }
+            to{
+                left: calc(100vw - 300px);
+            }
+        }
+    </style>
+
+</head>
+<body>
+    <p>ele quer ser seu amigo</p>
+    <div>
+        
+    </div>
+    <audio autoplay>
+  <source src="https://files.catbox.moe/yko0on.mp3" type="audio/mpeg">
+</audio>
+</body>
+</html>

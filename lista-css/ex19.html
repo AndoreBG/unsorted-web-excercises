@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<!-- 4º Semestre de Jogos Digitais - Noturno, Primeira turma de 2024 -->
+<!-- André Bolandim Gorzoni, RA 0040962413010 -->
+<!-- Miguel Arcanjo Pellizzari Baldo, RA 0040962413035 -->
+<!-- Leonardo Trevisan, RA 0040962413049 -->
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ex19</title>
+  <style>
+    .teste{
+      margin: 20px auto;
+      display: flex;
+      height: 400px;
+      width: 500px;
+      background-size: cover;
+      color: #ffffff;
+      background-image: var(--bg-image);
+    }
+    label{
+      margin-top: 20px;
+      padding: 10px 20px;
+      border-radius: 8px;
+      background-color: #ccc;
+    }
+        #expandir {
+     display: none;
+    }
+    #expandir:checked ~ .teste{
+      --bg-image: url(https://files.catbox.moe/jqcdgq.png)
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    th, td {
+      padding: 8px;
+      text-align: left;
+      border-bottom: 1px solid #ccc;
+    }
+    th {
+      background: #4caf50;
+      color: #fff;
+    }
+    tr:nth-child(even) {
+      background: #f9f9f9;
+    }
+    @media (max-width: 600px) {
+      table {
+        display: block;
+        overflow-x: auto;
+      }
+    }
+    .nao{
+    
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+  </style>
+</head>
+<body>
+  <table>
+    <thead>
+      <tr>
+        <th style="border-top-left-radius:7px ;">Nome</th>
+        <th>Email</th>
+        <th style="border-top-right-radius: 7px;">Cidade</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Ana</td>
+        <td>ana@email.com</td>
+        <td>São Paulo</td>
+      </tr>
+      <tr>
+        <td>João</td>
+        <td>joao@email.com</td>
+        <td>Rio de Janeiro</td>
+      </tr>
+      <tr>
+        <td>Maria</td>
+        <td>maria@email.com</td>
+        <td>Belo Horizonte</td>
+      </tr>
+    </tbody>
+  </table>
+  <input type="checkbox" id="expandir">
+  <div class="nao"><label for="expandir">expandir</label></div>
+  <div class="teste">
+  <p> Its was all your fault</p>
+  </div>
+
+</body>
+</html>
